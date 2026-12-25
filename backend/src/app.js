@@ -1,0 +1,20 @@
+const express = require('express');
+const cookieParse = require("cookie-parser");
+
+const app = express();
+const router = express.Router();
+
+app.use(express.json());
+app.use(cookieParse());
+
+app.get('/', (req, res) => {
+    res.status(200).json({
+        message: "server is healthy"
+    })
+})
+
+const authRouter = require('./routes/auth.routes');
+app.use('/api/auth', authRouter);
+
+
+module.exports = app;
