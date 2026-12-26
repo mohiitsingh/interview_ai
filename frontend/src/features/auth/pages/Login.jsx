@@ -1,6 +1,8 @@
+import { Link, useNavigate } from 'react-router';
 import '../auth.form.scss'
 
 const Login = () => {
+    // const navigate = useNavigate();
     const handleSubmit = (e) => {
         e.preventDefault();
     }
@@ -24,6 +26,7 @@ const Login = () => {
           </div>
           <button className="button primary-button">Login</button>
         </form>
+        <p>Don't have an account?<Link to={"/register"}>Register</Link></p>
       </div>
     </main>
   );
