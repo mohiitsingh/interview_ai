@@ -1,9 +1,12 @@
 const express = require('express');
 const cookieParse = require("cookie-parser");
+const cors = require('cors');
 
 const app = express();
-const router = express.Router();
-
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}))
 app.use(express.json());
 app.use(cookieParse());
 

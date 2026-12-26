@@ -20,7 +20,7 @@ export async function register({ username, email, password }) {
 
 export async function login({ email, password }) {
   try {
-    const response = await api.post("/auth/api/login", {
+    const response = await api.post("/api/auth/login", {
       email,
       password,
     });
@@ -32,7 +32,7 @@ export async function login({ email, password }) {
 
 export async function logout() {
   try {
-    const response = await api.get("/auth/api/logout");
+    const response = await api.get("/api/auth/logout");
     return response.data;
   } catch (error) {
     console.error(error);
@@ -41,8 +41,8 @@ export async function logout() {
 
 export async function getMe() {
   try {
-    const response = await api.get("/auth/api/get-me");
-    return response.data;
+    const response = await api.get("api/auth/get-me");
+    return response?.data;
   } catch (error) {
     console.error(error);
   }

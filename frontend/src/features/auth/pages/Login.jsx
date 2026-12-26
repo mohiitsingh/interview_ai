@@ -1,11 +1,29 @@
-import { Link, useNavigate } from 'react-router';
-import '../auth.form.scss'
+import { Link, useNavigate } from "react-router";
+import "../auth.form.scss";
+import { useAuth } from "../hooks/useAuth";
+import { useState } from "react";
 
 const Login = () => {
-    // const navigate = useNavigate();
-    const handleSubmit = (e) => {
-        e.preventDefault();
-    }
+  const { loading, handleLogin } = useAuth();
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = async(e) => {
+    e.preventDefault();
+    handleLogin({email, password});
+    navigate('/')
+  };
+
+  if(loading){
+    return (
+      <main>
+        <h1>Loading....</h1>
+      </main>
+    )
+  }
+
   return (
     <main>
       <div className="form-container">
@@ -13,7 +31,11 @@ const Login = () => {
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label htmlFor="email">Email</label>
-            <input type="email" placeholder="Enter Email" />
+            <input
+              type="email"
+              placeholder="Enter Email"
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </div>
           <div className="input-group">
             <label htmlFor="password">Password</label>
@@ -22,11 +44,14 @@ const Login = () => {
               name="password"
               id="password"
               placeholder="Enter Password"
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
           <button className="button primary-button">Login</button>
         </form>
-        <p>Don't have an account?<Link to={"/register"}>Register</Link></p>
+        <p>
+          Don't have an account?<Link to={"/register"}>Register</Link>
+        </p>
       </div>
     </main>
   );

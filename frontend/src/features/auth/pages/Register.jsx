@@ -1,11 +1,30 @@
-import '../auth.form.scss'
-import {Link, useNavigate} from 'react-router'
+import "../auth.form.scss";
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
+import { useState } from "react";
 
 const Register = () => {
-    const navigate = useNavigate();
-    const handleSubmit = (e) => {
-        e.preventDefault();
-    }
+  const {loading, handleRegister} = useAuth();
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleSubmit = async(e) => {
+    e.preventDefault();
+    await handleRegister({email, username, password});
+    navigate('/');
+  };
+
+  if(loading){
+    return (
+      <h1>
+        Loading...
+      </h1>
+    )
+  }
+
   return (
     <main>
       <div className="form-container">
@@ -13,11 +32,12 @@ const Register = () => {
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label htmlFor="username">Username</label>
-            <input type="text" placeholder="Enter Username" />
+            <input type="text" placeholder="Enter Username" onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="input-group">
             <label htmlFor="email">Email</label>
-            <input type="email" placeholder="Enter Email" />
+            <input type="email" placeholder="Enter Email"
+            onChange={(e) => setUsername(e.target.value)} />
           </div>
           <div className="input-group">
             <label htmlFor="password">Password</label>
@@ -26,11 +46,14 @@ const Register = () => {
               name="password"
               id="password"
               placeholder="Enter Password"
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
           <button className="button primary-button">Register</button>
         </form>
-        <p>Already have an account? <Link to={"/login"}>Login</Link> </p>
+        <p>
+          Already have an account? <Link to={"/login"}>Login</Link>{" "}
+        </p>
       </div>
     </main>
   );
