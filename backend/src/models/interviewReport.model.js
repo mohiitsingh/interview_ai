@@ -96,11 +96,15 @@ const interviewReportSchema = new mongoose.Schema(
     behaviourQuestion: [behaviourQuestionSchema],
     skillGaps: [skillGapSchema],
     preprationPlan: [preprationPlanSchema],
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "users"
+    }
   },
   {
     timestamps: true,
   },
 );
 
-const interviewReportModel = new mongoose.Model("InterviewReport", interviewReportSchema);
+const interviewReportModel = mongoose.model("interviewReport", interviewReportSchema);
 module.exports = interviewReportModel;

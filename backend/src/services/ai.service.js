@@ -60,11 +60,10 @@ const client = new GoogleGenAI({
   apiKey: process.env.GOOGLE_GENAI_API_KEY,
 });
 
-async function generateInterviewReport({ resume, jobDescription }) {
-  console.log(resume, jobDescription);
+async function generateInterviewReport({ resume,selfDescription, jobDescription }) {
   const prompt = `
-    Generate the Interview questions based on the candidate ${resume} details and the ${jobDescription}
-    give answers in 200 words only`;
+    Generate the Interview questions based on the candidate resume details: ${resume}, the job description ${jobDescription}
+    and the selfDescription: ${selfDescription} give 5 questions only for each `;
 
   try {
     const response = await ai.models.generateContent({
