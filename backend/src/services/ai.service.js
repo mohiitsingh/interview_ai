@@ -1,5 +1,6 @@
 const { GoogleGenAI } = require("@google/genai");
 const { z } = require("zod");
+const puppeteer = require('puppeteer');
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GOOGLE_GENAI_API_KEY,
@@ -82,4 +83,40 @@ async function generateInterviewReport({ resume,selfDescription, jobDescription 
   }
 }
 
-module.exports = generateInterviewReport;
+async function generateResumePdf({resume, selfDescription, jobDescription}) {
+  const resumePdfSchema = z.object({
+    html: z.string().describe("the HTML content of the resume which can be converted to pdf using any library like puppeteer")
+  })
+  const prompt = `Generate a resume html for a candidate with the following details Resume: ${resume}
+    self description: ${selfDescription}
+    job description: ${jobDescription}`;
+
+  const response = await ai.models.generateContent({
+    model: "gemini-3.5-flash-lite",
+      contents: prompt,
+      response_format: {
+        mime_type: "application/json",
+        schema: resumePdfSchema,
+      }
+  });
+  const jsonContent = response.text;
+  const pdfBuffer = await generatePdfFromHTML(jsonContent.html);
+  return pdfBuffer;
+}
+
+async function generatePdfFromHTML(htmlContent){
+  const browswer = await puppeteer.launch();
+  const page = await browswer.newPage();
+  await page.setContent(htmlContent, {waitUntil: "networkidle0"});
+
+  const pdfBuffer = await page.pdf({format: "A4", margin: {
+    top: "20mm",
+    bottom: "20mm",
+    left: "15mm",
+    right: "15mm"
+  }});
+  await browswer.close();
+  return pdfBuffer;
+}
+
+module.exports = {generateInterviewReport, generateResumePdf};
